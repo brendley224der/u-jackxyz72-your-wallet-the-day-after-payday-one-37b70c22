@@ -27,9 +27,11 @@ def check_line(line: str) -> None:
     if a future edit breaks the gate, fail loudly instead of silently
     entering an ineligible line.
     """
-    assert line == line.strip() and "\n" not in line, "must be one line"
+    assert line == line.strip(), "must have no leading/trailing space"
+    assert not any(c in line for c in "\n\r\t"), "must be one line"
     assert 1 <= len(line) <= 200, "must fit the 1-200 character gate"
     assert line.strip(), "must not be only whitespace"
+    assert "$" in line, "brief: name the exact amount that emptied it"
 
 
 def main() -> None:
